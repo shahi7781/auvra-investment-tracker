@@ -8,50 +8,53 @@ export default defineConfig({
 
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: "auto",
 
       includeAssets: [
-        "favicon.svg",
+        "favicon-16x16.png",
+        "favicon-32x32.png",
         "apple-touch-icon.png",
-        "pwa-192x192.png",
-        "pwa-512x512.png",
-        "maskable-192x192.png",
-        "maskable-512x512.png",
+        "auvra-app-icon-192.png",
+        "auvra-app-icon-512.png",
+        "auvra-maskable-192.png",
+        "auvra-maskable-512.png",
       ],
 
       manifest: {
+        id: "/",
         name: "AUVRA Investment Tracker",
         short_name: "AUVRA",
         description: "Personal portfolio and SIP tracking app",
 
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        orientation: "portrait",
+
         theme_color: "#020617",
         background_color: "#020617",
 
-        display: "standalone",
-        orientation: "portrait",
-        scope: "/",
-        start_url: "/",
-
         icons: [
           {
-            src: "/pwa-192x192.png",
+            src: "/auvra-app-icon-192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-512x512.png",
+            src: "/auvra-app-icon-512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/maskable-192x192.png",
+            src: "/auvra-maskable-192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/maskable-512x512.png",
+            src: "/auvra-maskable-512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -60,9 +63,7 @@ export default defineConfig({
       },
 
       workbox: {
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true,
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
       },
     }),
   ],
